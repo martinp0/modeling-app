@@ -70,6 +70,8 @@ pub trait CoreDump: Clone {
     /// Dump the app info.
     async fn dump(&self) -> Result<CoreDumpInfo> {
         // Create the zoo client.
+        #[cfg(not(target_arch = "wasm32"))]
+        crate::tls_provider::install_aws_lc_provider()?;
         let mut zoo_client = kittycad::Client::new(self.token()?);
         zoo_client.set_base_url(&self.base_api_url()?);
 

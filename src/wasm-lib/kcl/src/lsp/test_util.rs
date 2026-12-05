@@ -58,6 +58,8 @@ pub async fn kcl_lsp_server(execute: bool) -> Result<crate::lsp::kcl::Backend> {
 // Create a fake copilot lsp server for testing.
 pub async fn copilot_lsp_server() -> Result<crate::lsp::copilot::Backend> {
     // We don't actually need to authenticate to the backend for this test.
+    #[cfg(not(target_arch = "wasm32"))]
+    crate::tls_provider::install_aws_lc_provider()?;
     let zoo_client = kittycad::Client::new_from_env();
 
     // Create the backend.

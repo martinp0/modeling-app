@@ -89,6 +89,18 @@ web-sys = { version = "0.3.76", features = ["console"] }
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 approx = "0.5"
 bson = { version = "2.13.0", features = ["uuid-1", "chrono"] }
+# aws-lc-rs is the rustls provider that implements X25519MLKEM768.
+# `prefer-post-quantum` selects that provider; on 0.23.48+ the hybrid is
+# already first in its default group list. reqwest 0.12's `rustls-tls`
+# feature (also turned on by kittycad) still compiles ring as the fallback.
+# `tls_provider::install_aws_lc_provider` installs aws-lc-rs before a client
+# is built so reqwest copies that provider instead of ring.
+rustls = { version = "0.23.48", default-features = false, features = [
+    "std",
+    "tls12",
+    "aws_lc_rs",
+    "prefer-post-quantum",
+] }
 tokio = { version = "1.41.1", features = ["full"] }
 tokio-tungstenite = { version = "0.24.0", features = [
     "rustls-tls-native-roots",

@@ -74,6 +74,8 @@ mod std;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod test_server;
 mod thread;
+#[cfg(not(target_arch = "wasm32"))]
+mod tls_provider;
 mod unparser;
 mod walk;
 #[cfg(target_arch = "wasm32")]
